@@ -1,0 +1,18 @@
+{
+  "version": "1.4.0",
+  "dependsOn": "ll-empty-values-v1",
+  "files": [
+    {
+      "path": "src/astro/routes/api/import/wordpress-plugin/execute.ts",
+      "sha256": "8cfdd9607523a7a260a0c09f65ec57b0276ad06ac400e767f5cbc233b9949a1b"
+    },
+    {
+      "path": "dist/astro/routes/api/import/wordpress-plugin/execute.mjs",
+      "sha256": "ab53a498ad316789028c028d90efb8b051b2836c17d3b1ffe7ff4c087c938629"
+    },
+    {
+      "path": "dist/astro/routes/api/import/wordpress-plugin/execute.d.mts",
+      "sha256": "06bff9b28d1f005989f4602768f01ff653bf7ef8bc3712d4aeac5b629b264708"
+    }
+  ]
+}

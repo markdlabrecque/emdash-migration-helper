@@ -1,0 +1,35 @@
+{
+  "version": "1.4.0",
+  "dependsOn": [
+    "ll-empty-values-v1",
+    "ll-native-gallery-v1"
+  ],
+  "files": [
+    {
+      "path": "src/astro/routes/api/import/wordpress-plugin/execute.ts",
+      "sha256": "1d34f619327e14b230ebc1842530c39efb499b88f2f53c4dba7776001d9129eb"
+    },
+    {
+      "path": "dist/astro/routes/api/import/wordpress-plugin/execute.mjs",
+      "sha256": "5e4b4c5f42f87528ae67ad08686be9ecb9e24d6825fee2d66f757ed06766189f"
+    },
+    {
+      "path": "dist/astro/routes/api/import/wordpress-plugin/execute.d.mts",
+      "sha256": "4d5e7604b088c79ac28c3adf2893d909fe5f35664438519dca7ee1e998eeb3b7"
+    }
+  ],
+  "verificationFiles": [
+    {
+      "path": "dist/taxonomy-CMI5fczd.mjs",
+      "sha256": "0785fd0d5cfafb9a63ac853045d54d8f806298d88be04d79d3d8b67fd4ae9426"
+    },
+    {
+      "path": "dist/taxonomies-5SR76j11.mjs",
+      "sha256": "ad616149d9e186ca4f71c0076127d3880a37c0f2a4c541e8092b4dc13a67ffeb"
+    },
+    {
+      "path": "dist/config-sDhZvkLR.d.mts",
+      "sha256": "6cb3111d7ff914b007b25b8c31d5b271f52385df7fa8d44e399221bd455484dd"
+    }
+  ]
+}

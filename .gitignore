@@ -1,0 +1,4 @@
+node_modules/
+*.tgz
+*.private.*
+.env

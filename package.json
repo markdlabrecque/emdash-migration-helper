@@ -1,0 +1,68 @@
+{
+  "name": "emdash-migration-helper",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "First-party version-byte-guarded native EmDash migration helpers",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "emdash-migration-helper": "bin/emdash-migration-helper.mjs"
+  },
+  "files": [
+    "bin",
+    "scripts",
+    "lib",
+    "test",
+    "test-built",
+    "docs",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build-migration-helper.mjs",
+    "test": "node --test test-built/*.test.mjs test/*.test.mjs",
+    "check:types": "tsc --ignoreConfig --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --allowImportingTsExtensions --types node scripts/local-wordpress/*.mts"
+  },
+  "peerDependencies": {
+    "emdash": "1.4.0",
+    "typescript": "6.0.3",
+    "zod": "4.6.7",
+    "kysely": "0.29.8"
+  },
+  "exports": {
+    "./cached-normalized-dates": {
+      "types": "./lib/cached-normalized-dates.d.mts",
+      "default": "./lib/cached-normalized-dates.mjs"
+    },
+    "./taxonomy-policy": {
+      "types": "./lib/taxonomy-policy.d.mts",
+      "default": "./lib/taxonomy-policy.mjs"
+    },
+    "./empty-values": {
+      "types": "./lib/empty-values.d.mts",
+      "default": "./lib/empty-values.mjs"
+    },
+    "./gallery-bindings": {
+      "types": "./lib/gallery-bindings.d.mts",
+      "default": "./lib/gallery-bindings.mjs"
+    },
+    "./media-integrity": {
+      "types": "./lib/media-integrity.d.mts",
+      "default": "./lib/media-integrity.mjs"
+    },
+    "./development-transport": {
+      "types": "./lib/development-transport.d.mts",
+      "default": "./lib/development-transport.mjs"
+    },
+    "./image-values": {
+      "types": "./lib/image-values.d.mts",
+      "default": "./lib/image-values.mjs"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0"
+  }
+}

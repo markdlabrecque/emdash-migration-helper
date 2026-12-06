@@ -1,0 +1,92 @@
+{
+  "version": "1.4.0",
+  "files": [
+    {
+      "path": "src/import/sources/wordpress-plugin.ts",
+      "before": "b72e1acefdb8638f095d72e7af20ad7c2ee5d9a4523c1b8d8402ea91e66e9310",
+      "after": "bfba92b8a4a787618918aca952c43152ecf6d5a586c33de370c1be343dc5834f",
+      "edits": [
+        [
+          "interface PluginPost {",
+          "export interface PluginPost {"
+        ],
+        [
+          "function pluginPostToNormalizedItem(",
+          "export function pluginPostToNormalizedItem("
+        ]
+      ]
+    },
+    {
+      "path": "dist/import-yVbfPyfd.mjs",
+      "before": "263a6f45b7a50162d5b2ebbb6877c0a7bbacf4ae950b630aeb65f64ad0127b4e",
+      "after": "fd178dd335a0e2a565de3721228c3f8103374c305c6d23921a31b14073daf304",
+      "edits": [
+        [
+          "parseSiteSettingsFromPlugin as y };\n//# sourceMappingURL=import-yVbfPyfd.mjs.map",
+          "parseSiteSettingsFromPlugin as y };\n//# sourceMappingURL=import-yVbfPyfd.mjs.map\nexport { pluginPostToNormalizedItem as normalizeOfflineExporterPost };\n"
+        ]
+      ]
+    },
+    {
+      "path": "src/astro/routes/api/import/wordpress-plugin/execute.ts",
+      "before": "b2b707cd7049779832e34018b02756d9723f907becb8e18b9fbafcec77ad0d3a",
+      "after": "fd4d4ada0f43a81f3ac41b8b9fb1f1c610c661e1d445ca9a739d1bffe3b64284",
+      "edits": [
+        [
+          "console.log(\"[WP Plugin Import] Processing item:\", {\n\t\t\tsourceId: item.sourceId,\n\t\t\ttitle: item.title,\n\t\t\tpostType: item.postType,\n\t\t\tstatus: item.status,\n\t\t\tcontentBlocks: Array.isArray(item.content) ? item.content.length : 0,\n\t\t\tfeaturedImage: item.featuredImage,\n\t\t\tlocale: item.locale,\n\t\t\ttranslationGroup: item.translationGroup,\n\t\t});",
+          "console.log(\"[WP Plugin Import] Processing source ID:\", item.sourceId);"
+        ],
+        [
+          "console.error(`Import error for \"${item.title || \"Untitled\"}\":`, error);",
+          "console.error(\"[WP Plugin Import] Item failed; source ID:\", item.sourceId);"
+        ],
+        [
+          "console.warn(`[WP Plugin Import] Taxonomy attach failed for \"${slug}\":`, e);",
+          "console.warn(\"[WP Plugin Import] Taxonomy attach failed; source ID:\", item.sourceId);"
+        ],
+        [
+          "manifest: EmDashManifest,\n\ttaxonomyPlan:",
+          "manifest: Pick<EmDashManifest, \"collections\">,\n\ttaxonomyPlan:"
+        ],
+        [
+          "export async function importContent(\n\titems: AsyncIterable<NormalizedItem> | Iterable<NormalizedItem>,\n\tconfig: WpPluginImportConfig,\n\temdash: EmDashHandlers,",
+          "export async function importContent(\n\titems: AsyncIterable<NormalizedItem> | Iterable<NormalizedItem>,\n\tconfig: WpPluginImportConfig,\n\temdash: Pick<EmDashHandlers, \"db\" | \"handleContentCreate\" | \"handleContentSchedule\">,"
+        ]
+      ]
+    },
+    {
+      "path": "dist/astro/routes/api/import/wordpress-plugin/execute.mjs",
+      "before": "287dea1233ae32f04ce5370c0758784dd45efbbb3d6ee6e22bfd85065b2c54b9",
+      "after": "de6f77bdc9b6f35419eef8fb9050355d5ffe387d906bbe17f5de1233d5062ef0",
+      "edits": [
+        [
+          "console.log(\"[WP Plugin Import] Processing item:\", {\n\t\t\tsourceId: item.sourceId,\n\t\t\ttitle: item.title,\n\t\t\tpostType: item.postType,\n\t\t\tstatus: item.status,\n\t\t\tcontentBlocks: Array.isArray(item.content) ? item.content.length : 0,\n\t\t\tfeaturedImage: item.featuredImage,\n\t\t\tlocale: item.locale,\n\t\t\ttranslationGroup: item.translationGroup\n\t\t});",
+          "console.log(\"[WP Plugin Import] Processing source ID:\", item.sourceId);"
+        ],
+        [
+          "console.error(`Import error for \"${item.title || \"Untitled\"}\":`, error);",
+          "console.error(\"[WP Plugin Import] Item failed; source ID:\", item.sourceId);"
+        ],
+        [
+          "console.warn(`[WP Plugin Import] Taxonomy attach failed for \"${slug}\":`, e);",
+          "console.warn(\"[WP Plugin Import] Taxonomy attach failed; source ID:\", item.sourceId);"
+        ]
+      ]
+    },
+    {
+      "path": "dist/astro/routes/api/import/wordpress-plugin/execute.d.mts",
+      "before": "1380227586718598c2b853e274ecca9fafb74548600ab07733974bab4881652a",
+      "after": "06bff9b28d1f005989f4602768f01ff653bf7ef8bc3712d4aeac5b629b264708",
+      "edits": [
+        [
+          "config: WpPluginImportConfig, emdash: EmDashHandlers, manifest:",
+          "config: WpPluginImportConfig, emdash: Pick<EmDashHandlers, \"db\" | \"handleContentCreate\" | \"handleContentSchedule\">, manifest:"
+        ],
+        [
+          "manifest: EmDashManifest, taxonomyPlan:",
+          "manifest: Pick<EmDashManifest, \"collections\">, taxonomyPlan:"
+        ]
+      ]
+    }
+  ]
+}
