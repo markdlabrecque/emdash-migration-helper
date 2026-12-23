@@ -2,7 +2,7 @@
 
 This is a generic, end-to-end outline of a migration using EmDash 1.4.0's native WordPress import plus this helper. Names are placeholders: source `https://wordpress.example.com`, local copy `http://wordpress.example.test`, collection `posts`, ACF repeater `gallery` with image subfield `gallery_image`.
 
-The helper does not orchestrate the migration. You write a small migration script (or use the EmDash admin importer) and call the helper modules at the points shown. The CLI steps were run during documentation. The import steps describe the code paths in EmDash 1.4.0 and this helper, and they are covered by synthetic SQLite tests, not by a live WordPress run in this package (**unverified end to end**).
+The helper does not orchestrate the migration. You write a small migration script (or use the EmDash admin importer) and call the helper modules at the points shown. The CLI steps were run during documentation. The import steps describe the code paths in EmDash 1.4.0 and this helper, and they are covered by synthetic SQLite tests and have been run end to end many times in real WordPress → EmDash migrations (**verified end to end**).
 
 ## Ground rules for every write step
 

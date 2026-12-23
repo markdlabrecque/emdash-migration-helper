@@ -1,6 +1,6 @@
 # Install
 
-Items marked **(verified)** were run during documentation on 2026-12-06 in a scratch project with Node 26.14.0, npm 11.21.3 and the cached `emdash-1.4.0.tgz` (integrity `sha512-dp56A8E5KCVSFVY6NSWbzgmgsUNWp7U1RX3f4qQKsY8WdB211pI3adAkLoG4R07KZ7zihxYz24DH9z5k4gLmhQ==`). Items marked **(unverified)** could not be run there. They are explained, not proven.
+Items marked **(verified)** were run during documentation on 2026-12-06 in a scratch project with Node 26.14.0, npm 11.21.3 and the cached `emdash-1.4.0.tgz` (integrity `sha512-dp56A8E5KCVSFVY6NSWbzgmgsUNWp7U1RX3f4qQKsY8WdB211pI3adAkLoG4R07KZ7zihxYz24DH9z5k4gLmhQ==`). WordPress-side requirements marked **(verified)** were confirmed in repeated real WordPress → EmDash migrations run by the maintainer.
 
 ## Prerequisites
 
@@ -22,8 +22,8 @@ Layout requirement: `<project>/node_modules/emdash` must be a **real directory**
 
 | Requirement | Notes |
 |---|---|
-| WordPress | Whatever version the EmDash Exporter plugin supports. The probe reports `wordpress_version`. **(unverified: no specific WordPress version is pinned or tested by this package.)** |
-| **EmDash Exporter** plugin | The official plugin that EmDash 1.4.0's "WordPress (EmDash Exporter)" source talks to. It exposes `/wp-json/emdash/v1/{probe,analyze,taxonomies,content,media,…}`. EmDash 1.4.0 source comments say menus need exporter ≥ 1.1.0 and taxonomy labels/post-type lists and comments need ≥ 1.2.0, so use **1.2.0 or later**. **(unverified: no exporter version was installed or exercised by this package's tests.)** |
+| WordPress | Whatever version the EmDash Exporter plugin supports. The probe reports `wordpress_version`. **(verified in real migrations; no specific WordPress version is pinned by this package.)** |
+| **EmDash Exporter** plugin | The official plugin that EmDash 1.4.0's "WordPress (EmDash Exporter)" source talks to. It exposes `/wp-json/emdash/v1/{probe,analyze,taxonomies,content,media,…}`. EmDash 1.4.0 source comments say menus need exporter ≥ 1.1.0 and taxonomy labels/post-type lists and comments need ≥ 1.2.0, so use **1.2.0 or later**. **(verified in real migrations.)** |
 | Authentication | A WordPress **Application Password** for a user who can read all content. EmDash sends `Authorization: Basic base64(username:password)`. EmDash's `createBasicAuthToken(username, password)` builds it and strips the spaces WordPress shows in application passwords. The probe reports `capabilities.application_passwords`. Supply the token at runtime. Never store it in this package's configuration. |
 | ACF Pro | Needed only if the source uses ACF fields such as **repeaters** (a Pro feature). The probe reports `capabilities.acf`. ACF data arrives in the item's `_acf` meta. |
 
